@@ -1,0 +1,15 @@
+{
+  "id": "grand-theft-audubon",
+  "title": "Grand Theft Audubon",
+  "description": "Inhabit a pigeon, crow, hawk, squirrel, raccoon, or rat in an oversized city park where real aerodynamics and animal biology turn everyday foraging into chaotic heists.",
+  "tags": ["Simulation", "Sandbox", "Multiplayer"],
+  "category": "roblox-game",
+  "status": "prototype",
+  "players": "1–16",
+  "readme": "COGNOTIK.md",
+  "author": "SimiaCryptus",
+  "order": 7,
+  "section": "games",
+  "icon": "GA",
+  "launchLabel": "Explore Grand Theft Audubon"
+}
