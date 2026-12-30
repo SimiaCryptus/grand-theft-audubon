@@ -1,48 +1,31 @@
-# roblox-game-test
+# Grand Theft Audubon
 
-Lean Roblox game repository configured for Google Antigravity + Rokit + Rojo + Luau LSP + Selene + StyLua + Lune.
+> *The players supply the criminal intent. The game supplies the biology.*
 
-## Toolchain
+A multiplayer urban wildlife physics simulator built for Roblox in strict vanilla Luau (`--!strict`). Inhabit six real-world city animals—**Pigeon, Crow, Hawk, Squirrel, Raccoon, and Rat**—in a 10× scale city neighborhood governed by authentic aerodynamic flight, locomotion, and emergent park chaos.
 
-All CLI tools are pinned in [`rokit.toml`](./rokit.toml). Install or sync them with:
+- **Player Guide:** [`COGNOTIK.md`](./COGNOTIK.md)
+- **Repo & Toolchain Guide:** [`TOOLCHAIN.md`](./TOOLCHAIN.md) *(setup, `rojo serve`, Lune tests, `.rbxl` builds, and releasing)*
+- **Latest `.rbxl` Release:** [GitHub Releases](https://github.com/SimiaCryptus/grand-theft-audubon/releases)
 
-```powershell
+## Highlights
+
+- **Real Aerodynamic Bird Flight:** Flapping is not a flat upward impulse—lift, stall, drag, banking, and perching depend on airspeed, wing extension, sweep angle, and angle of attack.
+- **Six Asymmetric Urban Species:** Play as Pigeon, Crow, Hawk, Squirrel, Raccoon, or Rat, each with dedicated controllers, physics profiles, and anatomical strengths.
+- **Three Overlapping City Networks:** Navigate Airspace (rooftops, wires, branches), Surface Network (park benches, food-carrying humans), and Interior Network (storm drains, dumpsters).
+- **Headless Physics Test Suite (`tests/run.luau`):** Comprehensive Lune tests verifying aerodynamics, landing/perch evaluation, and species behavior.
+
+## Design Docs
+
+- [`GAME_PLAN.md`](./GAME_PLAN.md) — Full game design, aerodynamics model, species matrix, and engineering plan
+- [`idea.md`](./idea.md) — Original realistic-bird-flight brainstorm
+
+## Quick Start
+
+```bash
 rokit install
+./validate.sh
+rojo serve
 ```
 
-Included tools:
-- **Rojo** — builds `.rbxl` places and syncs files with Roblox Studio (`rojo serve`)
-- **Luau LSP** — strict Luau type checking (`luau-lsp analyze`)
-- **Selene** — Roblox-aware static analysis
-- **StyLua** — consistent Luau formatting
-- **Lune** — standalone Luau runtime for fast local unit tests
-- **Wally** — optional package manager (kept unused until external dependencies are needed)
-
-## Standard Commands
-
-| Script | Purpose |
-| ------ | ------- |
-| `.\scripts\check.ps1` | Run StyLua format check, Selene lint, Rojo sourcemap, and Luau LSP type check (pass `-DownloadTypes` once to fetch Roblox type definitions, or `-Fix` to auto-format) |
-| `.\scripts\test.ps1` | Run standalone Luau unit tests via Lune |
-| `.\scripts\build.ps1` | Generate `sourcemap.json` and build `build/game.rbxl` |
-| `.\scripts\publish.ps1 -ConfirmPublish` | Build and upload to Roblox Open Cloud (requires explicit confirmation and Open Cloud env vars) |
-| `rojo serve` | Live-sync `src/` into Roblox Studio for visual editing and playtesting |
-
-## Repository Layout
-
-```text
-.
-├── .agent/                 # Antigravity project skills
-├── AGENTS.md               # Always-on Antigravity project rules
-├── src/
-│   ├── client/             # StarterPlayerScripts (LocalScripts)
-│   ├── server/             # ServerScriptService (Server Scripts)
-│   └── shared/             # ReplicatedStorage.Shared (pure ModuleScripts)
-├── tests/                  # Lune unit tests
-├── scripts/                # Stable automation entry points
-├── default.project.json    # Rojo project mapping
-├── rokit.toml              # Pinned Roblox CLI toolchain
-├── stylua.toml             # StyLua formatting rules
-├── selene.toml             # Selene linter config
-└── .luaurc                 # Luau strict mode config
-```
+See [`TOOLCHAIN.md`](./TOOLCHAIN.md) for full Windows/Linux/macOS instructions, CI details, and Open Cloud publishing.
