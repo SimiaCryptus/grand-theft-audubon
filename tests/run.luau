@@ -1068,30 +1068,44 @@ local tests: { TestCase } = {
 			local cAero = crow.aero :: SpeciesConfig.AeroProfile
 			local pAero = pigeon.aero :: SpeciesConfig.AeroProfile
 			assert(
-				cAero.treeCatchRadiusBonus >= 6.0 and cAero.treeCatchRadiusBonus > pAero.treeCatchRadiusBonus,
+				cAero.treeCatchRadiusBonus >= 6.0
+					and cAero.treeCatchRadiusBonus > pAero.treeCatchRadiusBonus,
 				"Crow must have a huge magnetic tree-branch catch radius bonus"
 			)
 
 			-- At a fast 95 st/s swoop into a tree branch, Pigeon and Hawk crash while Crow perches cleanly!
 			local fastTreeApproach = Vec3.new(0, -30, -90)
-			local pEval = PerchLogic.evaluateLanding(pigeon, fastTreeApproach, true, "Branch", false)
+			local pEval =
+				PerchLogic.evaluateLanding(pigeon, fastTreeApproach, true, "Branch", false)
 			local hEval = PerchLogic.evaluateLanding(hawk, fastTreeApproach, true, "Branch", false)
 			local cEval = PerchLogic.evaluateLanding(crow, fastTreeApproach, true, "Branch", false)
 			assert(pEval.outcome == "Crash", `Pigeon should crash at 95 st/s, got {pEval.outcome}`)
-			assert(hEval.outcome == "Crash", `Hawk should crash in trees at 95 st/s, got {hEval.outcome}`)
-			assert(cEval.outcome == "Perch", `Crow should perch cleanly in trees at 95 st/s, got {cEval.outcome}`)
+			assert(
+				hEval.outcome == "Crash",
+				`Hawk should crash in trees at 95 st/s, got {hEval.outcome}`
+			)
+			assert(
+				cEval.outcome == "Perch",
+				`Crow should perch cleanly in trees at 95 st/s, got {cEval.outcome}`
+			)
 
 			-- Crow auto-extends talons on tree branches even without holding Flare & Land (feetExtended = false)
 			local casualBranch = Vec3.new(0, -14, -55)
-			local crowAutoBranch = PerchLogic.evaluateLanding(crow, casualBranch, false, "Branch", false)
-			local pigeonNoFeet = PerchLogic.evaluateLanding(pigeon, casualBranch, false, "Branch", false)
-			local crowWireNoFeet = PerchLogic.evaluateLanding(crow, Vec3.new(0, -5, -25), false, "Wire", false)
+			local crowAutoBranch =
+				PerchLogic.evaluateLanding(crow, casualBranch, false, "Branch", false)
+			local pigeonNoFeet =
+				PerchLogic.evaluateLanding(pigeon, casualBranch, false, "Branch", false)
+			local crowWireNoFeet =
+				PerchLogic.evaluateLanding(crow, Vec3.new(0, -5, -25), false, "Wire", false)
 			assert(
 				crowAutoBranch.outcome == "Perch",
 				`Crow should auto-grip tree branches without feetExtended, got {crowAutoBranch.outcome}`
 			)
 			assert(pigeonNoFeet.outcome ~= "Perch", "Pigeon must still extend feet for branches")
-			assert(crowWireNoFeet.outcome == "Bounce", "Crow auto-grip bonus is specific to tree branches")
+			assert(
+				crowWireNoFeet.outcome == "Bounce",
+				"Crow auto-grip bonus is specific to tree branches"
+			)
 		end,
 	},
 }

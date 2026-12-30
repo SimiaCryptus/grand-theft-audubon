@@ -511,8 +511,7 @@ function BirdController.step(
 		local overlap = OverlapParams.new()
 		overlap.FilterType = Enum.RaycastFilterType.Exclude
 		overlap.FilterDescendantsInstances = { self.rig }
-		local nearby =
-			Workspace:GetPartBoundsInRadius(self.root.Position, treeCatchRadius, overlap)
+		local nearby = Workspace:GetPartBoundsInRadius(self.root.Position, treeCatchRadius, overlap)
 
 		local bestPerchPos: Vector3? = nil
 		local bestKind: PerchLogic.SurfaceKind? = nil
@@ -538,7 +537,10 @@ function BirdController.step(
 				if not flareAndLandHeld and sk ~= "Branch" then
 					continue
 				end
-				if sk ~= "Branch" and (part.Position - self.root.Position).Magnitude > baseCatch + 4.0 then
+				if
+					sk ~= "Branch"
+					and (part.Position - self.root.Position).Magnitude > baseCatch + 4.0
+				then
 					continue
 				end
 				local prio = if sk == "Wire" then 3 elseif sk == "Branch" then 2 else 1
